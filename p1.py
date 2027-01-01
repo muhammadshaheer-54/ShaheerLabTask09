@@ -1,30 +1,25 @@
-a = "Ali"
-b = 4
-c = 15000
-d = b * c
-if d > 50000:
-    e = d * 10 / 100
-else:
-    e = 0
-f = d - e
-print(a, b, c, d, e, f)
-g = "Sara"
-h = 3
-i = 18000
-j = h * i
-if j > 50000:
-    k = j * 10 / 100
-else:
-    k = 0
-l = j - k
-print(g, h, i, j, k, l)
-m = "Omar"
-n = 2
-o = 12000
-p = n * o
-if p > 50000:
-    q = p * 10 / 100
-else:
-    q = 0
-r = p - q
-print(m, n, o, p, q, r)
+# Constants
+TAX_THRESHOLD = 50000
+TAX_RATE = 10
+
+
+# Extract Function: Calculate tax
+def calculate_tax(total):
+    if total > TAX_THRESHOLD:
+        return total * TAX_RATE / 100
+    return 0
+
+
+# Extract Function: Calculate salary details
+def calculate_salary(name, hours, rate):
+    total = hours * rate
+    tax = calculate_tax(total)
+    net_salary = total - tax
+
+    print(name, hours, rate, total, tax, net_salary)
+
+
+# Main program
+calculate_salary("Ali", 4, 15000)
+calculate_salary("Sara", 3, 18000)
+calculate_salary("Omar", 2, 12000)
